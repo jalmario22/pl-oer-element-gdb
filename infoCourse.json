@@ -1,0 +1,18 @@
+{
+    "uuid": "829b9ea2-1238-48d4-a866-70e45b5cce40",
+    "name": "OER 308",
+    "title": "Element: Drag and Drop Grid",
+    "assessmentSets": [
+    ],
+    "options": {
+        "useNewQuestionRenderer": true
+    },
+    "topics": [
+
+    ],
+    "tags": [
+        {"name": "author:prairielearn.com", "color": "blue3", "description": "questions created by the Prairielearn team"},
+        {"name": "license:CC-BY-NC", "color": "yellow3", "description": "license for all prairielearn.com questions"}
+    ],
+    "timezone": "America/Chicago"
+}
