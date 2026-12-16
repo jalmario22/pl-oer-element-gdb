@@ -2,7 +2,10 @@
 
 This element was developed by Sriya Kalyan, Joshua Almario, and Esha Telang from UC Berkeley. The project was advised by Dan Garcia, Josh Grossman, and Armando Fox. Please carefully test the element and understand its features and limitations before deploying it in a course. It is provided as-is and not officially maintained by PrairieLearn, so we can only provide limited support for any issues you encounter!
 
-📌 [View our Poster](poster.pdf)
+[View our Poster](poster.pdf)
+[View our Presentation](https://docs.google.com/presentation/d/1Wd6G71bNSHghDe-tdGOGp-85-7PSgdcErwXph83bh5Y/edit?slide=id.p#slide=id.p)
+
+[Docker Image](https://hub.docker.com/r/jalmario22/pl-gdb-workspace)
 
 A PrairieLearn element that puts a **gdb terminal inside a question page**, so students can debug and
 exploit a small C program without installing anything. Each student gets their own isolated
