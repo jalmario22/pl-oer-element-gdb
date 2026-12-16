@@ -116,6 +116,6 @@ fi
 echo
 echo "OK. (The test container is removed on exit.)"
 echo
-echo "To publish: docker tag $IMAGE <dockerhub-user>/pl-gdb-workspace:<version>"
-echo "            docker push <dockerhub-user>/pl-gdb-workspace:<version>"
-echo "Use a pinned version tag (not 'latest') in the question's workspaceOptions.image."
+echo "To publish: docker tag $IMAGE <dockerhub-user>/pl-gdb-workspace:latest"
+echo "            docker push <dockerhub-user>/pl-gdb-workspace:latest"
+echo "Use that image (tag 'latest') in the question's workspaceOptions.image, then sync it on the PrairieLearn Sync page."

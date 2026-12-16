@@ -8,16 +8,17 @@
 #   3. In the repository: Settings -> Secrets and variables -> Actions, add
 #        DOCKERHUB_USERNAME   your Docker Hub user name
 #        DOCKERHUB_TOKEN      a Docker Hub access token (Docker Hub -> Account settings -> Security)
-#   4. Actions tab -> "Build gdb workspace image" -> Run workflow -> enter a tag such as v3.
-#   5. Put <your-user>/pl-gdb-workspace:<tag> in the question's workspaceOptions.image and sync the image.
+#   4. Actions tab -> "Build gdb workspace image" -> Run workflow -> keep the tag `latest`.
+#   5. Put <your-user>/pl-gdb-workspace:latest in the question's workspaceOptions.image and sync the image.
 name: Build gdb workspace image
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Image tag, for example v3 (use a new tag for every change)"
+        description: "Image tag (the example questions use latest)"
         required: true
+        default: latest
 
 jobs:
   build:

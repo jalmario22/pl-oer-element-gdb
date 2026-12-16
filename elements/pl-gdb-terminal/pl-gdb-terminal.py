@@ -4,10 +4,9 @@ import os
 import lxml.html
 import prairielearn as pl
 
-OPTIONAL = ["input-program", "vulnerable-program", "enable-aslr", "enable-canary",
-            "enable-non-exec-pages", "enable-interact", "width",
-            "shellcode-in-environ-var", "vulnerable-source-file",
-            "autostart-iframe", "architecture", "fallback-seconds", "input-method"]
+OPTIONAL = ["vulnerable-source-file", "input-method", "architecture", "enable-aslr",
+            "enable-canary", "enable-non-exec-pages", "autostart-iframe",
+            "fallback-seconds"]
 
 XTERM_VERSION = "5.3.0"
 FIT_VERSION = "0.8.0"
@@ -41,7 +40,7 @@ def xterm_urls(data):
 NO_WORKSPACE = (
     '<div class="alert alert-warning">pl-gdb-terminal needs a workspace: add '
     '<code>workspaceOptions</code> (and <code>"singleVariant": true</code>) to this '
-    'question\'s info.json and a <code>&lt;pl-workspace&gt;</code> to question.html.</div>'
+    'question\'s info.json.</div>'
 )
 
 

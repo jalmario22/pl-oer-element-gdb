@@ -1,7 +1,7 @@
 {
-    "uuid": "829b9ea2-1238-48d4-a866-70e45b5cce40",
-    "name": "OER 308",
-    "title": "Element: Drag and Drop Grid",
+    "uuid": "BEB4D4FB-4C75-4E0A-AC31-A835DEF527AD",
+    "name": "OER ###",
+    "title": "Element: GDB Environment",
     "assessmentSets": [
     ],
     "options": {
@@ -11,7 +11,7 @@
 
     ],
     "tags": [
-        {"name": "author:prairielearn.com", "color": "blue3", "description": "questions created by the Prairielearn team"},
+        {"name": "author:prairielearn.com", "color": "blue3", "description": "Questions created by the Prairielearn team"},
         {"name": "license:CC-BY-NC", "color": "yellow3", "description": "license for all prairielearn.com questions"}
     ],
     "timezone": "America/Chicago"

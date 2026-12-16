@@ -96,7 +96,7 @@
 
         let frame = null;
         let frameLoaded = false;
-        let intercepting = false;  // swallow clicks on <pl-workspace>'s link while the frame is in charge
+        let intercepting = false;  // swallow clicks on any link to the workspace page (e.g. an optional <pl-workspace>) while the frame is in charge
         let fallbackShown = false;
         let reportedProblem = '';
 
@@ -176,9 +176,11 @@
             statusEl.textContent = 'Waiting for workspace...';
             if (await backendUp()) return true;
             term.writeln('Your environment is not running yet.');
+            // Without the background start there is no other way in: offer the workspace page at once.
+            if (!config.autostart) showFallback(null);
             term.writeln(config.autostart
                 ? 'Starting it in the background. The first start can take a few minutes.'
-                : 'Click "Open workspace" above to start it. The first start can take a few minutes.');
+                : 'Open the workspace with the "Open workspace in a new tab" link above to start it. The first start can take a few minutes.');
             term.writeln('This terminal connects by itself once it is ready.');
 
             const delaySeconds = Number.isFinite(Number(config.fallbackSeconds)) ? Number(config.fallbackSeconds) : 15;
