@@ -5,7 +5,8 @@ This element was developed by Sriya Kalyan, Joshua Almario, and Esha Telang from
 [View our Poster](poster.pdf)
 [View our Presentation](https://docs.google.com/presentation/d/1Wd6G71bNSHghDe-tdGOGp-85-7PSgdcErwXph83bh5Y/edit?slide=id.p#slide=id.p)
 
-[Docker Image](https://hub.docker.com/r/jalmario22/pl-gdb-workspace)
+[Sample Workspace Docker Image](https://hub.docker.com/r/jalmario22/pl-gdb-workspace)
+[Sample Grader Docker Image](https://hub.docker.com/r/sriyakalyan/egg-grader)
 
 A PrairieLearn element that puts a **gdb terminal inside a question page**, so students can debug and
 exploit a small C program without installing anything. Each student gets their own isolated
@@ -149,6 +150,44 @@ container directly, so there is no separate server for you to host.
   build the image.
 - Permission to add an element to your course repository (`elements/`).
 - For grading: an external grader. An example one is bundled in `grader-image/` (see [Grading](#grading)).
+
+## Testing locally
+
+You need this repository, Docker, and PrairieLearn running locally with external grading and workspaces
+enabled (including the Docker socket mount). The images named in each question's
+`info.json` must be available to your local Docker, and may not be downloaded automatically. Build or pull them
+as shown below.
+
+**Building from this repository:** `workspace-image/` and `grader-image/` hold the source for both images.
+If PrairieLearn reports that an image is missing, run this from the element's folder
+(`elements/pl-gdb-terminal/` in a course):
+
+```bash
+(cd workspace-image && ./build_and_smoke_test.sh jalmario22/pl-gdb-workspace:latest)
+docker build --platform linux/amd64 -t sriyakalyan/egg-grader:v1 grader-image
+```
+
+The tags must match the image names in the question's `info.json`. Rebuild after either folder changes.
+
+**Using the published images instead:** pull them before opening a question.
+
+```bash
+docker pull jalmario22/pl-gdb-workspace:latest
+docker pull sriyakalyan/egg-grader:v1
+```
+
+**Apple Silicon and other ARM machines:** the example grader has no ARM build, so pull it first:
+
+```bash
+docker pull --platform linux/amd64 sriyakalyan/egg-grader:v1
+```
+
+Do not use an amd64 **workspace** image to test gdb on Apple Silicon: gdb cannot trace programs under
+emulation. Build it natively with the first command above. A native build debugs ARM programs and has no
+32-bit support, so test x86 or 32-bit exploits on an x86-64 machine. See [Building the image](#building-the-image).
+
+**After changing the grader,** rebuild it by following `grader-image/README.md`. Publish it under a new tag and
+update `externalGradingOptions.image`, so nobody runs a stale cached copy.
 
 ## Installation
 
