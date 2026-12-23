@@ -7,7 +7,7 @@ pass, wrong answer, crash, hang, and missing egg.py correctly.
 
 Run inside the grader image (works on a Mac):
   docker run --rm --platform linux/amd64 -v "$PWD:/t" --entrypoint python3 \
-      sriyakalyan/egg-grader:v1 /t/selftest.py
+      saasbook/egg-grader:v1 /t/selftest.py
 Or directly on any Linux box with gcc:  python3 selftest.py
 """
 import json, os, shutil, subprocess, sys, tempfile

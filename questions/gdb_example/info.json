@@ -4,11 +4,11 @@
   "topic": "Memory Safety Exploits",
   "type": "v3",
   "singleVariant": true,
-  "workspaceOptions": { "image": "jalmario22/pl-gdb-workspace:latest" },
+  "workspaceOptions": { "image": "saasbook/pl-gdb-workspace:latest" },
   "sharePublicly": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
-    "image": "sriyakalyan/egg-grader:v1",
+    "image": "saasbook/egg-grader:v1",
     "entrypoint": ["/grader/run.py"],
     "timeout": 60
   },

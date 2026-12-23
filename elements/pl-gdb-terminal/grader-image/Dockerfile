@@ -1,4 +1,4 @@
-# Build from this folder:  docker buildx build --platform linux/amd64 -t sriyakalyan/egg-grader:v1 --push .
+# Build from this folder:  docker buildx build --platform linux/amd64 -t saasbook/egg-grader:v1 --push .
 FROM --platform=linux/amd64 ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 

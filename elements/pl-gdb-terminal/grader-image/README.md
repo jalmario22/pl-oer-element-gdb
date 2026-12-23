@@ -20,7 +20,7 @@ What it uses from the repository:
     docker buildx build --platform linux/amd64 -t <dockerhub-user>/egg-grader:<tag> --push elements/pl-gdb-terminal/grader-image
 
 The Docker Hub repository must be public. The example question's `externalGradingOptions.image` is
-`sriyakalyan/egg-grader:v1`; replace it with your own image. After any change to the grader, push it
+`saasbook/egg-grader:v1`; replace it with your own image. After any change to the grader, push it
 again (with a new tag if you want to control when questions pick it up) and update
 `externalGradingOptions.image` to match.
 

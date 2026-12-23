@@ -5,8 +5,8 @@ This element was developed by Sriya Kalyan, Joshua Almario, and Esha Telang from
 [View our Poster](poster.pdf)
 [View our Presentation](https://docs.google.com/presentation/d/1Wd6G71bNSHghDe-tdGOGp-85-7PSgdcErwXph83bh5Y/edit?slide=id.p#slide=id.p)
 
-[Sample Workspace Docker Image](https://hub.docker.com/r/jalmario22/pl-gdb-workspace)
-[Sample Grader Docker Image](https://hub.docker.com/r/sriyakalyan/egg-grader)
+[Sample Workspace Docker Image](https://hub.docker.com/r/saasbook/pl-gdb-workspace)
+[Sample Grader Docker Image](https://hub.docker.com/r/saasbook/egg-grader)
 
 A PrairieLearn element that puts a **gdb terminal inside a question page**, so students can debug and
 exploit a small C program without installing anything. Each student gets their own isolated
@@ -178,8 +178,8 @@ If PrairieLearn reports that an image is missing, run this from the element's fo
 (`elements/pl-gdb-terminal/` in a course):
 
 ```bash
-(cd workspace-image && ./build_and_smoke_test.sh jalmario22/pl-gdb-workspace:latest)
-docker build --platform linux/amd64 -t sriyakalyan/egg-grader:v1 grader-image
+(cd workspace-image && ./build_and_smoke_test.sh saasbook/pl-gdb-workspace:latest)
+docker build --platform linux/amd64 -t saasbook/egg-grader:v1 grader-image
 ```
 
 The tags must match the image names in the question's `info.json`. Rebuild after either folder changes.
@@ -187,14 +187,14 @@ The tags must match the image names in the question's `info.json`. Rebuild after
 **Using the published images instead:** pull them before opening a question.
 
 ```bash
-docker pull jalmario22/pl-gdb-workspace:latest
-docker pull sriyakalyan/egg-grader:v1
+docker pull saasbook/pl-gdb-workspace:latest
+docker pull saasbook/egg-grader:v1
 ```
 
 **Apple Silicon and other ARM machines:** the example grader has no ARM build, so pull it first:
 
 ```bash
-docker pull --platform linux/amd64 sriyakalyan/egg-grader:v1
+docker pull --platform linux/amd64 saasbook/egg-grader:v1
 ```
 
 Do not use an amd64 **workspace** image to test gdb on Apple Silicon: gdb cannot trace programs under
@@ -503,7 +503,7 @@ The source of the external grader used by the example question `questions/Securi
 
 Build and publish it as described in `grader-image/README.md`, then set `gradingMethod` to `External` and
 `externalGradingOptions` (`image`, `"entrypoint": ["/grader/run.py"]`, `timeout`) in the question's `info.json`,
-as the example question does. The example points at `sriyakalyan/egg-grader:v1`; replace that with your own
+as the example question does. The example points at `saasbook/egg-grader:v1`; replace that with your own
 image. The grader is written for that one question: it compiles with fixed 32-bit flags (no canary, executable
 stack, ASLR off) and does not read the `<pl-gdb-terminal>` attributes. For another question, adapt `run.py` or
 set `GRADER_CFLAGS`.
