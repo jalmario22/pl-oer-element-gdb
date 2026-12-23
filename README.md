@@ -29,6 +29,21 @@ commands are disabled, and gdb ignores all user and system init files. This is a
 boundary: while the image starts programs through a shell (`GDB_RUN_USES_SHELL=1`, the default), gdb's `!`
 shortcut still reaches a shell. See [Security notes](#security-notes).
 
+# NOTICE
+
+The following notice may appear for students using this gdb element:
+
+```
+Could not start your environment in the background: the browser did not allow the workspace page to load in the background.
+Use "Open workspace in a new tab" above to open the workspace page directly."
+```
+
+The student may click on "Open workspace in a new tab" to open a new tab and spin up the container manually. Once the following message shows up, the student is free to close the additional tab and resume using the gdb debugger.
+
+```
+pl-gdb-terminal workspace backend is running, please close this tab and return to your original tab.
+```
+
 ## Adding a new question (the common case)
 
 The element and the Docker image are shared across every question. If both are already set up in
@@ -191,7 +206,11 @@ update `externalGradingOptions.image`, so nobody runs a stale cached copy.
 
 ## Installation
 
+The "Build and publish" step is only for if you wish to use your own workspace or grader image. The sample question includes default workspace and grader images.
+
 ### 1. Build and publish the workspace image
+
+Continue with this step if you wish to use your own workspace/grader image. Otherwise, continue to step 2. The sample question includes default workspace and grader images.
 
 The image source is in `workspace-image/`. From that folder:
 

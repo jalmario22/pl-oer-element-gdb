@@ -402,7 +402,7 @@ def index():
     # PrairieLearn's workspace host checks that the container answers HTTP on its
     # port. Answer 200 at / like other workspace images do (the terminal itself
     # lives in the question page, not here).
-    return "pl-gdb-terminal workspace backend is running\n"
+    return "pl-gdb-terminal workspace backend is running, please close this tab and return to your original tab. \n"
 
 
 @app.get("/health")
